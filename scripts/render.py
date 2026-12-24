@@ -26,17 +26,6 @@ BOLD = instantiateVariableFont(TTFont(HERE / "fonts/SpaceGrotesk.ttf"), {"wght":
 BODY = instantiateVariableFont(TTFont(HERE / "fonts/SpaceGrotesk.ttf"), {"wght": 450})
 MONO = TTFont(HERE / "fonts/IBMPlexMono-Medium.ttf")
 
-WIDE = dict(
-    size=(1280, 640), computer=(500, -28, 0.76),
-    name=(56, 262, 140, 128), tagline=(62, 458, 26, 34),
-    words=("I build AI products, and the", "backends that keep them running."),
-)
-NARROW = dict(
-    size=(640, 870), computer=(-62, 324, 0.66),
-    name=(20, 112, 116, 106), tagline=(26, 286, 32, 42),
-    words=("I build AI products, and the", "backends that keep them running."),
-)
-
 DISKS = [
     ("Pratibimb", "Insurance book", "on WhatsApp", "blue"),
     ("Papermill", "PDF to Markdown,", "figures linked", "cream"),
@@ -192,17 +181,14 @@ def pixels(icon, size):
     return "".join(bars)
 
 
-def hero(theme, layout):
-    ink, sub = INK[theme]
-    width, height = layout["size"]
+def machine():
+    """The computer and its animation, in the coordinates of computer.webp."""
     loop = SHOW * (len(DISKS) + 1)
 
     def pct(seconds):
         return f"{seconds / loop * 100:.2f}%"
 
-    names = ", ".join(name for name, *_ in DISKS)
     out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-label="Akhil Singh. {" ".join(layout["words"])} A retro computer loads a disk for each product: {names}.">',
         # A disk slides in, its icon comes up, then the disk ejects as the next one arrives.
         f"<style>.d,.s{{opacity:0;animation:{loop:.1f}s linear infinite both}}.d{{animation-name:d}}.s{{animation-name:s;animation-timing-function:steps(1)}}"
         f"@keyframes d{{0%{{opacity:0;transform:translate(-150px,99px)}}{pct(.2)}{{opacity:1;transform:translate(-125px,82px);animation-timing-function:ease-in}}"
@@ -213,14 +199,8 @@ def hero(theme, layout):
         f".e{{transform-origin:0 91px;animation:e {loop:.1f}s steps(1) infinite}}@keyframes e{{0%{{transform:none}}{pct(1.6)}{{transform:scaleY(.12)}}{pct(1.75)},100%{{transform:none}}}}"
         "@media(prefers-reduced-motion:reduce){.d,.s,.f,.e{animation:none}}</style>",
     ]
-    x, y, size, lead = layout["name"]
-    out += [text("Akhil", x, y, size, BOLD, ink, -size * .047), text("Singh", x, y + lead, size, BOLD, ink, -size * .047)]
-    x, y, size, lead = layout["tagline"]
-    out += [text(line, x, y + i * lead, size, BODY, sub) for i, line in enumerate(layout["words"])]
-
-    x, y, k = layout["computer"]
     photo = base64.b64encode((HERE / "computer.webp").read_bytes()).decode()
-    out.append(f'<g transform="translate({x} {y}) scale({k})"><image width="1100" height="880" href="data:image/webp;base64,{photo}"/>')
+    out.append(f'<image width="1100" height="880" href="data:image/webp;base64,{photo}"/>')
 
     # Everything on the screen follows the tilt of the glass.
     out.append('<g transform="matrix(1 .19 0 1 362 226)" fill="#f4f8ff">')
@@ -243,8 +223,28 @@ def hero(theme, layout):
             f'<path fill="#f6f2e7" d="M14 62H158V150H14Z"/><path fill="#c9ccd3" d="M44 0H128V44H44Z"/>'
             f'{text(name, 86, 118, 25, BOLD, "#15171b", -.8, middle=True)}</g></g>'
         )
-    out.append("</g></g>")
-    return "".join(out) + "</svg>\n"
+    out.append("</g>")
+    return "".join(out)
+
+
+def svg(view, label, body):
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view}" role="img" aria-label="{label}">{body}</svg>\n'
+
+
+def hero(theme):
+    ink, sub = INK[theme]
+    words = ("I build AI products, and the", "backends that keep them running.")
+    return svg(
+        "0 0 1280 640", f"Akhil Singh. {' '.join(words)}",
+        text("Akhil", 56, 262, 140, BOLD, ink, -6.6) + text("Singh", 56, 390, 140, BOLD, ink, -6.6)
+        + text(words[0], 62, 458, 26, BODY, sub) + text(words[1], 62, 492, 26, BODY, sub)
+        + f'<g transform="translate(500 -28) scale(.76)">{machine()}</g>',
+    )
+
+
+def hero_narrow():
+    """Phones get the computer alone. It has no text on the page background, so one file suits both themes."""
+    return svg("130 20 880 820", "A retro computer loading a disk for each product", machine())
 
 
 def disk(name, line1, line2, colour, px):
@@ -280,8 +280,8 @@ def update_readme(posts):
 def main():
     ASSETS.mkdir(exist_ok=True)
     for theme in INK:
-        (ASSETS / f"hero-{theme}.svg").write_text(hero(theme, WIDE))
-        (ASSETS / f"hero-{theme}-narrow.svg").write_text(hero(theme, NARROW))
+        (ASSETS / f"hero-{theme}.svg").write_text(hero(theme))
+    (ASSETS / "hero-narrow.svg").write_text(hero_narrow())
     for name, line1, line2, colour in DISKS:
         for suffix, px in (("", 200), ("-small", 144)):
             (ASSETS / f"disk-{name.lower()}{suffix}.svg").write_text(disk(name, line1, line2, colour, px))

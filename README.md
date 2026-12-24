@@ -1,6 +1,6 @@
+<!-- Keep width and theme in separate sources. GitHub rewrites any media query that names a color scheme and drops the rest of it. -->
 <picture>
-  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/hero-dark-narrow.svg">
-  <source media="(max-width: 767px)" srcset="assets/hero-light-narrow.svg">
+  <source media="(max-width: 767px)" srcset="assets/hero-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
   <img src="assets/hero-light.svg" width="100%" alt="Akhil Singh. I build AI products, and the backends that keep them running. A retro computer loads a disk for each product below.">
 </picture>
