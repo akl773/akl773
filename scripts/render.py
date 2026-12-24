@@ -3,10 +3,10 @@
 Usage: python3 scripts/render.py
 """
 import base64
-import html
 import re
 import urllib.request
 from pathlib import Path
+from xml.etree import ElementTree
 
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 HERE = ROOT / "scripts"
 ASSETS = ROOT / "assets"
 LOGIN = "akl773"
-SITE = "https://akl773.com"
+FEED = "https://akl773.com/rss.xml"
 
 INK = {"dark": ("#f2f4fa", "#a9b1c3"), "light": ("#15171b", "#50545d")}
 
@@ -263,20 +263,11 @@ def disk(name, line1, line2, colour, px):
     )
 
 
-def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": LOGIN})
-    with urllib.request.urlopen(req, timeout=20) as res:
-        return res.read().decode()
-
-
 def latest_posts(limit=3):
-    slugs = list(dict.fromkeys(re.findall(r'href="(/writing/[a-z0-9-]+)"', fetch(f"{SITE}/writing"))))[:limit]
-    posts = []
-    for slug in slugs:
-        title = re.search(r'<meta property="og:title" content="([^"]+)"', fetch(SITE + slug))
-        if title:
-            posts.append((html.unescape(title[1]), SITE + slug))
-    return posts
+    req = urllib.request.Request(FEED, headers={"User-Agent": LOGIN})
+    with urllib.request.urlopen(req, timeout=20) as res:
+        items = ElementTree.fromstring(res.read()).findall("channel/item")
+    return [(item.findtext("title"), item.findtext("link")) for item in items[:limit]]
 
 
 def update_readme(posts):
@@ -296,7 +287,7 @@ def main():
             (ASSETS / f"disk-{name.lower()}{suffix}.svg").write_text(disk(name, line1, line2, colour, px))
     try:
         posts = latest_posts()
-    except OSError as err:  # the site being down should not fail the run
+    except (OSError, ElementTree.ParseError) as err:  # a site problem should not fail the run
         print(f"Kept the old posts: {err}")
         posts = []
     if posts:
