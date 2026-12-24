@@ -1,0 +1,31 @@
+name: Refresh profile
+
+on:
+  schedule:
+    - cron: "30 20 * * *" # 02:00 in Bangalore
+  workflow_dispatch:
+  push:
+    paths: [scripts/**, .github/workflows/refresh.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-${{ github.ref }}
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install fonttools==4.60.1
+      - run: python3 scripts/render.py
+      - name: Commit if anything changed
+        run: |
+          git add assets README.md
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh latest posts"
+          git push

@@ -1,51 +1,31 @@
-# Hey, I'm Akhil 👋
+<picture>
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/hero-dark-narrow.svg">
+  <source media="(max-width: 767px)" srcset="assets/hero-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" width="100%" alt="Akhil Singh. I build AI products, and the backends that keep them running. A retro computer loads a disk for each product below.">
+</picture>
 
-Building [Sarvada](https://sarvada.ai). AI powered insurance intelligence for the Indian market.
+### Pick a disk
 
-## What I'm Building
+<a href="https://sarvada.ai"><picture><source media="(max-width: 767px)" srcset="assets/disk-pratibimb-small.svg"><img src="assets/disk-pratibimb.svg" alt="Pratibimb: insurance book on WhatsApp"></picture></a>
+<a href="https://akl773.xyz"><picture><source media="(max-width: 767px)" srcset="assets/disk-papermill-small.svg"><img src="assets/disk-papermill.svg" alt="Papermill: PDF to Markdown with figures linked"></picture></a>
+<a href="https://replyji.in"><picture><source media="(max-width: 767px)" srcset="assets/disk-replyji-small.svg"><img src="assets/disk-replyji.svg" alt="ReplyJi: answers shop DMs from the catalogue"></picture></a>
+<a href="https://fleetdecks.com"><picture><source media="(max-width: 767px)" srcset="assets/disk-fleetdecks-small.svg"><img src="assets/disk-fleetdecks.svg" alt="FleetDecks: bookings and fleet for car rentals"></picture></a>
+<a href="https://vishwatrading.com"><picture><source media="(max-width: 767px)" srcset="assets/disk-vtclock-small.svg"><img src="assets/disk-vtclock.svg" alt="VTClock: attendance, leave and payroll"></picture></a>
+<a href="https://dineqr.food"><picture><source media="(max-width: 767px)" srcset="assets/disk-dineqr-small.svg"><img src="assets/disk-dineqr.svg" alt="DineQR: scan, order, live kitchen board"></picture></a>
+<a href="https://chromewebstore.google.com/detail/daodgfnhmddkkfnjmfjplkidjldafiom"><picture><source media="(max-width: 767px)" srcset="assets/disk-whisperian-small.svg"><img src="assets/disk-whisperian.svg" alt="Whisperian: reads any page aloud, word by word"></picture></a>
+<a href="https://github.com/akl773/skillctl"><picture><source media="(max-width: 767px)" srcset="assets/disk-skillctl-small.svg"><img src="assets/disk-skillctl.svg" alt="skillctl: one skills library for every coding agent"></picture></a>
 
-**Sarvada** — [sarvada.ai](https://sarvada.ai)
-Insurance intelligence platform. Core product is a risk intelligence engine: evidence backed underwriting reports, multi source research, automated document generation, and async processing at scale.
+### About
 
-**Papermill** — [akl773.xyz](https://akl773.xyz)
-Self hosted document to Markdown converter. Supports batch processing, image extraction, and side by side preview.
+I co-founded [Sarvada](https://sarvada.ai), where insurance advisors run their policy book from WhatsApp.
 
-## What I've Built
+### Latest writing
 
-**VTClock** — [vishwatrading.com](https://vishwatrading.com)
-Multi-tenant employee management platform. Geofenced attendance, leave workflows, payroll with advance recovery, and printable salary slips. Next.js PWA + Go backend.
+<!-- posts:start -->
+- [773 Link: picking up where I left off on my Mac](https://akl773.com/writing/773-link)
+- [Frame: what I built for the TV at home](https://akl773.com/writing/frame)
+- [karaoke: the chorus is too high](https://akl773.com/writing/karaoke)
+<!-- posts:end -->
 
-**DineQR** — [dineqr.food](https://dineqr.food)
-QR menu and live table ordering for restaurants. Guests scan, order, and pay at the counter. Admin gets menu CRUD, AI menu import, live order board, and sales analytics.
-
-## What I'm Into
-
-**AI & LLMs**
-Production RAG systems. Token economics. Context window management. Prompt engineering that ships. Building with Claude, Gemini, and whatever model fits the job.
-
-**Distributed Systems**
-Event driven architectures. Async processing. Eventual consistency is fine when you design for it.
-
-**Infrastructure**
-Self hosted homelab. Raspberry Pis for media. Mesh networking. Docker Compose everything. Cloud agnostic but opinionated.
-
-## Background
-
-IIT Jodhpur '20. Senior Software Engineer before going independent. Built systems that scale. Debugged systems that don't.
-
-## Stack
-
-FastAPI · Next.js · PostgreSQL · Redis · Docker · MinIO · Docling · Tailscale · Cloudflare
-
-## Find Me
-
-- Website: [akhilsingh.in](https://akhilsingh.in)
-- Sarvada: [sarvada.ai](https://sarvada.ai)
-- Papermill: [akl773.xyz](https://akl773.xyz)
-- VTClock: [vishwatrading.com](https://vishwatrading.com)
-- DineQR: [dineqr.food](https://dineqr.food)
-- Username: akl773
-
----
-
-*If you're reading this, you probably searched for something specific. Hope you found it.*
+[akhilsingh.in](https://akhilsingh.in) · [akl773.com](https://akl773.com) · [LinkedIn](https://linkedin.com/in/akl773) · [contact@akhilsingh.in](mailto:contact@akhilsingh.in)
