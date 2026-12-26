@@ -23,9 +23,9 @@ I co-founded [Sarvada](https://sarvada.ai), where insurance advisors run their p
 ### Latest writing
 
 <!-- posts:start -->
+- [karaoke: the chorus is too high](https://akl773.com/writing/karaoke)
 - [773 Link: picking up where I left off on my Mac](https://akl773.com/writing/773-link)
 - [Frame: what I built for the TV at home](https://akl773.com/writing/frame)
-- [karaoke: the chorus is too high](https://akl773.com/writing/karaoke)
 <!-- posts:end -->
 
 [akhilsingh.in](https://akhilsingh.in) · [akl773.com](https://akl773.com) · [LinkedIn](https://linkedin.com/in/akl773) · [contact@akhilsingh.in](mailto:contact@akhilsingh.in)
